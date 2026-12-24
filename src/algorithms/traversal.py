@@ -1,14 +1,14 @@
 def flatten_recursive(arr: list) -> list:
-    """Flattens a nested list recursively.
+    """Flattens a nested list recursively
 
     Args:
-        arr (list): The nested list to flatten.
+        arr (list): The nested list to flatten
 
     Returns:
-        list: The flattened list.
+        list: The flattened list
 
     Raises:
-        TypeError: If arr is not a list.
+        TypeError: If arr is not a list
     """
     if not isinstance(arr, list):
         raise TypeError("Expected a list")
@@ -25,16 +25,16 @@ def flatten_recursive(arr: list) -> list:
 
 
 def flatten_iterative(arr: list) -> list:
-    """Flattens a nested list iteratively.
+    """Flattens a nested list iteratively
 
     Args:
-        arr (list): The nested list to flatten.
+        arr (list): The nested list to flatten
 
     Returns:
-        list: The flattened list.
+        list: The flattened list
 
     Raises:
-        TypeError: If arr is not a list.
+        TypeError: If arr is not a list
     """
     if not isinstance(arr, list):
         raise TypeError("Expected a list")
