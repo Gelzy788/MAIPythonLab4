@@ -1,5 +1,6 @@
 from time import perf_counter
 from statistics import mean, median
+from pathlib import Path
 import csv
 
 from sorting import insertion_sort, quick_sort
@@ -102,8 +103,11 @@ def print_results(results):
         )
 
 
-def save_results(results, filename="benchmark_results.csv"):
-    """Saves benchmark results to a CSV file."""
+def save_results(results, filename="results/benchmark.csv"):
+    """Saves benchmark results to a CSV file.
+
+    Raises FileNotFoundError if the destination directory does not exist.
+    """
 
     fieldnames = [
         "algorithm",
@@ -115,10 +119,15 @@ def save_results(results, filename="benchmark_results.csv"):
         "max_ms",
     ]
 
-    with open(filename, "w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(results)
+    try:
+        with open(filename, "w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(results)
+    except FileNotFoundError:
+        raise FileNotFoundError(
+            f"Output directory does not exist: {Path(filename).parent}"
+        ) from None
 
 
 def main():
