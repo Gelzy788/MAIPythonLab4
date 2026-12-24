@@ -3,8 +3,8 @@ from statistics import mean, median
 from pathlib import Path
 import csv
 
-from sorting import insertion_sort, quick_sort
-from generators import (
+from algorithms.sorting import insertion_sort, quick_sort
+from algorithms.generators import (
     generate_random_list,
     generate_random_sorted_list,
     generate_random_reversed_list,
