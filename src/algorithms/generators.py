@@ -2,6 +2,12 @@ from random import Random
 
 
 def _validate_size(n: int) -> None:
+    """Validates that the list size is a non-negative integer.
+
+    Raises:
+        TypeError: If n is not an integer.
+        ValueError: If n is negative.
+    """
     if not isinstance(n, int):
         raise TypeError("Expected an integer")
 

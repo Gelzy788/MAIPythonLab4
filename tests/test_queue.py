@@ -4,6 +4,7 @@ from algorithms.queue import EmptyQueueError, Queue
 
 
 def test_queue() -> None:
+    """Checks FIFO behavior and basic queue operations."""
     queue = Queue()
 
     assert queue.is_empty()
@@ -24,6 +25,7 @@ def test_queue() -> None:
 
 
 def test_empty_queue_errors() -> None:
+    """Checks that accessing an empty queue raises EmptyQueueError."""
     queue = Queue()
 
     with pytest.raises(EmptyQueueError):
@@ -34,6 +36,7 @@ def test_empty_queue_errors() -> None:
 
 
 def test_queue_reuse() -> None:
+    """Checks that the queue can be reused after becoming empty."""
     queue = Queue()
 
     queue.enqueue(1)

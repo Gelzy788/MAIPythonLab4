@@ -139,6 +139,7 @@ def save_results(
 
 
 def main() -> None:
+    """Runs benchmarks, prints the results, and saves them to a CSV file."""
     sizes = [100, 500, 1000, 2000, 5000]
 
     results = run_benchmarks(
