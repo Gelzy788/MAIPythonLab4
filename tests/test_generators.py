@@ -9,7 +9,7 @@ from algorithms.generators import (
 )
 
 
-def test_random_list():
+def test_random_list() -> None:
     arr = generate_random_list(20, seed=42)
 
     assert len(arr) == 20
@@ -17,7 +17,7 @@ def test_random_list():
     assert arr != generate_random_list(20, seed=48)
 
 
-def test_sorted_and_reversed_lists():
+def test_sorted_and_reversed_lists() -> None:
     arr = generate_random_list(20, seed=42)
 
     assert generate_random_sorted_list(20, seed=42) == sorted(arr)
@@ -26,7 +26,7 @@ def test_sorted_and_reversed_lists():
     )
 
 
-def test_nearly_sorted_list():
+def test_nearly_sorted_list() -> None:
     expected = generate_random_sorted_list(20, seed=42)
     arr = generate_random_nearly_sorted_list(20, seed=42)
 
@@ -38,7 +38,7 @@ def test_nearly_sorted_list():
     )
 
 
-def test_list_with_duplicates():
+def test_list_with_duplicates() -> None:
     arr = generate_random_list_with_duplicates(10, seed=42, duplicate_fraction=0.3)
 
     assert len(arr) == 10
@@ -49,7 +49,7 @@ def test_list_with_duplicates():
     )
 
 
-def test_empty_lists():
+def test_empty_lists() -> None:
     for generate in (
         generate_random_list,
         generate_random_sorted_list,
@@ -60,7 +60,7 @@ def test_empty_lists():
         assert generate(0, seed=42) == []
 
 
-def test_invalid_parameters():
+def test_invalid_parameters() -> None:
     with pytest.raises(ValueError):
         generate_random_list(-1)
 
@@ -71,7 +71,7 @@ def test_invalid_parameters():
         generate_random_list_with_duplicates(10, duplicate_fraction=1.1)
 
 
-def test_duplicate_fraction_boundaries():
+def test_duplicate_fraction_boundaries() -> None:
     no_duplicates = generate_random_list_with_duplicates(
         10, seed=42, duplicate_fraction=0
     )

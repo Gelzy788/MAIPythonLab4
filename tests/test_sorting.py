@@ -1,10 +1,12 @@
+from collections.abc import Callable
+
 import pytest
 
 from algorithms.sorting import insertion_sort, quick_sort
 
 
 @pytest.mark.parametrize("sort", [insertion_sort, quick_sort])
-def test_sorting(sort):
+def test_sorting(sort: Callable[[list], list]) -> None:
     for arr in ([3, -1, 2, 3, 0], [], [5], [1, 2, 3], [3, 2, 1]):
         original = arr.copy()
 
@@ -13,7 +15,7 @@ def test_sorting(sort):
 
 
 @pytest.mark.parametrize("sort", [insertion_sort, quick_sort])
-def test_invalid_input(sort):
+def test_invalid_input(sort: Callable[[list], list]) -> None:
     with pytest.raises(TypeError):
         sort("not a list")
 
@@ -22,7 +24,7 @@ def test_invalid_input(sort):
 
 
 @pytest.mark.parametrize("sort", [insertion_sort, quick_sort])
-def test_equal_elements(sort):
+def test_equal_elements(sort: Callable[[list], list]) -> None:
     arr = [7] * 100
 
     assert sort(arr) == arr

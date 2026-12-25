@@ -3,7 +3,7 @@ import pytest
 from algorithms.queue import Queue
 
 
-def test_queue():
+def test_queue() -> None:
     queue = Queue()
 
     assert queue.is_empty()
@@ -23,7 +23,7 @@ def test_queue():
     assert queue.is_empty()
 
 
-def test_empty_queue_errors():
+def test_empty_queue_errors() -> None:
     queue = Queue()
 
     with pytest.raises(IndexError):
@@ -33,7 +33,7 @@ def test_empty_queue_errors():
         queue.peek()
 
 
-def test_queue_reuse():
+def test_queue_reuse() -> None:
     queue = Queue()
 
     queue.enqueue(1)

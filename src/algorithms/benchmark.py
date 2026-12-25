@@ -2,6 +2,7 @@ from time import perf_counter
 from statistics import mean, median
 from pathlib import Path
 import csv
+from collections.abc import Callable, Iterable
 
 from algorithms.sorting import insertion_sort, quick_sort
 from algorithms.generators import (
@@ -27,7 +28,9 @@ GENERATORS = {
 }
 
 
-def benchmark(sort_function, arr, repeats=5):
+def benchmark(
+    sort_function: Callable[[list], list], arr: list, repeats: int = 5
+) -> dict[str, float]:
     """Measures the performance of a sorting algorithm."""
 
     if repeats < 1:
@@ -58,7 +61,9 @@ def benchmark(sort_function, arr, repeats=5):
     }
 
 
-def run_benchmarks(sizes, repeats=5, seed=42):
+def run_benchmarks(
+    sizes: Iterable[int], repeats: int = 5, seed: int | None = 42
+) -> list[dict[str, str | int | float]]:
     """Runs benchmarks for all algorithms and data types."""
 
     results = []
@@ -80,7 +85,7 @@ def run_benchmarks(sizes, repeats=5, seed=42):
     return results
 
 
-def print_results(results):
+def print_results(results: Iterable[dict[str, str | int | float]]) -> None:
     """Prints benchmark results as a formatted table."""
 
     print(
@@ -103,7 +108,10 @@ def print_results(results):
         )
 
 
-def save_results(results, filename="results/benchmark.csv"):
+def save_results(
+    results: Iterable[dict[str, str | int | float]],
+    filename: str | Path = "results/benchmark.csv",
+) -> None:
     """Saves benchmark results to a CSV file.
 
     Raises FileNotFoundError if the destination directory does not exist.
@@ -130,7 +138,7 @@ def save_results(results, filename="results/benchmark.csv"):
         ) from None
 
 
-def main():
+def main() -> None:
     sizes = [100, 500, 1000, 2000, 5000]
 
     results = run_benchmarks(

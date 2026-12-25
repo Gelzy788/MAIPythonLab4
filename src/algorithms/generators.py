@@ -1,7 +1,7 @@
 from random import Random
 
 
-def _validate_size(n):
+def _validate_size(n: int) -> None:
     if not isinstance(n, int):
         raise TypeError("Expected an integer")
 
@@ -9,7 +9,7 @@ def _validate_size(n):
         raise ValueError("List size cannot be negative")
 
 
-def generate_random_list(n, seed=None):
+def generate_random_list(n: int, seed: int | None = None) -> list[float]:
     """Generates a list of n random numbers between 0 and 1."""
     _validate_size(n)
 
@@ -18,17 +18,19 @@ def generate_random_list(n, seed=None):
     return [rng.random() for _ in range(n)]
 
 
-def generate_random_sorted_list(n, seed=None):
+def generate_random_sorted_list(n: int, seed: int | None = None) -> list[float]:
     """Generates a sorted list of n random numbers."""
     return sorted(generate_random_list(n, seed))
 
 
-def generate_random_reversed_list(n, seed=None):
+def generate_random_reversed_list(n: int, seed: int | None = None) -> list[float]:
     """Generates a list sorted in descending order."""
     return generate_random_sorted_list(n, seed)[::-1]
 
 
-def generate_random_nearly_sorted_list(n, seed=None, disorder_fraction=0.1):
+def generate_random_nearly_sorted_list(
+    n: int, seed: int | None = None, disorder_fraction: float = 0.1
+) -> list[float]:
     """Generates a nearly sorted list using adjacent swaps."""
     _validate_size(n)
 
@@ -54,8 +56,8 @@ def generate_random_nearly_sorted_list(n, seed=None, disorder_fraction=0.1):
 
 
 def generate_random_list_with_duplicates(
-    n, seed=None, duplicate_fraction=0.9
-):
+    n: int, seed: int | None = None, duplicate_fraction: float = 0.9
+) -> list[float]:
     """Generates a random list with a large number of duplicates."""
     _validate_size(n)
 
