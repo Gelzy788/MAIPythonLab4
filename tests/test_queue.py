@@ -1,6 +1,6 @@
 import pytest
 
-from algorithms.queue import Queue
+from algorithms.queue import EmptyQueueError, Queue
 
 
 def test_queue() -> None:
@@ -26,10 +26,10 @@ def test_queue() -> None:
 def test_empty_queue_errors() -> None:
     queue = Queue()
 
-    with pytest.raises(IndexError):
+    with pytest.raises(EmptyQueueError):
         queue.dequeue()
 
-    with pytest.raises(IndexError):
+    with pytest.raises(EmptyQueueError):
         queue.peek()
 
 
