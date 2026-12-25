@@ -69,16 +69,12 @@ def generate_random_list_with_duplicates(
 
     rng = Random(seed)
 
-    unique_count = max(1, n - int(n * duplicate_fraction))
-    unique_numbers = [rng.random() for _ in range(unique_count)]
+    duplicate_count = int(n * duplicate_fraction)
+    unique_count = max(1, n - duplicate_count)
 
-    duplicates_count = n - unique_count
-    duplicates = [
-        rng.choice(unique_numbers)
-        for _ in range(duplicates_count)
-    ]
+    result = [rng.random() for _ in range(unique_count)]
+    result += rng.choices(result, k=n - unique_count)
 
-    result = unique_numbers + duplicates
     rng.shuffle(result)
 
     return result
